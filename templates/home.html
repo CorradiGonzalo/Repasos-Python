@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Mi Web {% endblock %}
+
+{% block content %}
+    <h2>Bienvenido,  {{ nombre_usuario }}</h2>
+    <section style="background: #eee; padding: 15px; margin-bottom: 20px;">
+        <h3>Añadir uevo tema:</h3>
+        <form method="POST">
+            {% csrf_token %} <input type="text" name="titulo_nuevo" placeholder="Nombre del Tema" required>
+            <button type="submit">Guardar Tema</button>
+        </form>
+    </section>
+    
+    <h3>Progreso del Curso:</h3>
+    <ul>
+        {% for tema in temaS_aprendidos %}
+        <li>
+            {{ tema.titulo }}
+            {% if tema.completado %}
+                ✅
+            {% else %}
+                ⏳
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+
+    {% if es_premium %}
+        <p style="color: gold;">Gracias por ser un usuario Premium</p>
+    {% else %}
+        <p>Suscribete para ver mas contenido.</p>
+    {% endif %}
+
+{% endblock %}

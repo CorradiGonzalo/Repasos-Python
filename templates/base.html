@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mi Sitio Web{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+    <header>
+        <nav>
+            <strong>Mi menu de navegacion</strong> |
+            <a href="/">Inicio</a>
+        </nav>
+    </header>
+
+    <hr>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <hr>
+    <footer>
+        <p>@2026 - Aprendiendo Django con mi Asistente</p>
+    </footer>
+</body>
+</html>
